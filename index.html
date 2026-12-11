@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faces in 3D</title>
+<meta name="claude:search" content="A small home page linking two interactive 3D face tools for a computer animation lecture: a blendshapes explainer and a FACS (Facial Action Coding System) explorer. Each tool is shown as a large card with a drawing and a short description.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm lab notebook for a lecture; IDEA: two specimen cards on a studio wall; PICTURE: a drawn face per tool;
+   COLOUR: the tools' own charcoal and orange; TYPE: Space Grotesk + Inter; LAYOUT: title band, two equal cards, footer */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ec,#22262b);--panel:light-dark(#ffffff,#2e343b);--ink:light-dark(#1d2126,#e9ecef);--muted:light-dark(#5c6670,#9aa3ad);--line:light-dark(#dcd6cc,#454d57);--acc:#e87d0d;--blue:#4aa3df;--skin:#e2ad8c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{max-width:1240px;margin:0 auto;padding-bottom:8px}
+.top p{color:var(--muted);max-width:62ch;margin:14px 0 0;font-size:17px}
+.kick{color:var(--acc);font-weight:500;font-size:14px;margin-bottom:10px}
+h1{font-size:clamp(34px,5vw,52px)}
+</style>
+<header class="band top">
+  <div class="kick">Computer Animation · Lecture 4</div>
+  <h1>Faces in 3D: two interactive tools</h1>
+  <p>How a digital face moves, seen from two sides: the animator's blendshapes and the psychologist's Action Units. Both tools run in the browser on the same face model. Drag to orbit, scroll to zoom.</p>
+</header>
+
+<style>
+.grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);padding-top:0}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .2s,border-color .2s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--acc);outline:none}
+.art{background:#2b2f35;aspect-ratio:16/10;display:block}
+.art svg{width:100%;height:100%;display:block}
+.body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+h2{font-size:clamp(24px,2.6vw,32px)}
+.body p{margin:0;color:var(--muted)}
+.body ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+.go{margin-top:auto;padding-top:10px;font-weight:500;color:var(--acc);min-height:44px;display:flex;align-items:center}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="band grid">
+  <a class="card" href="blendshapes.html">
+    <span class="art">
+      <svg viewBox="0 0 400 250" role="img" aria-label="A face with an open jaw and a slider labelled jawOpen">
+        <defs><radialGradient id="sk" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f0c4a6"/><stop offset="1" stop-color="#b97f60"/></radialGradient></defs>
+        <ellipse cx="150" cy="232" rx="70" ry="8" fill="#000" opacity=".25"/>
+        <path d="M95 105 Q95 40 150 38 Q205 40 205 105 L203 150 Q196 215 150 222 Q104 215 97 150 Z" fill="url(#sk)"/>
+        <path d="M95 100 Q100 30 150 32 Q200 30 205 100 Q190 62 150 60 Q110 62 95 100Z" fill="#3a2a20"/>
+        <path d="M118 102 q12-8 24 0 M158 102 q12-8 24 0" stroke="#35231a" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="130" cy="118" rx="10" ry="6" fill="#f3f0ea"/><circle cx="130" cy="118" r="4" fill="#5b3b20"/>
+        <ellipse cx="170" cy="118" rx="10" ry="6" fill="#f3f0ea"/><circle cx="170" cy="118" r="4" fill="#5b3b20"/>
+        <path d="M150 125 L144 152 L156 152" stroke="#a8705a" stroke-width="3" fill="none" stroke-linejoin="round"/>
+        <path d="M126 172 Q150 164 174 172 Q170 205 150 206 Q130 205 126 172Z" fill="#4a1515"/>
+        <path d="M126 172 Q150 164 174 172 Q150 176 126 172Z" fill="#c06459"/>
+        <path d="M130 178 h40" stroke="#f1ede2" stroke-width="5"/>
+        <text x="250" y="70" fill="#e9ecef" font-family="Consolas,monospace" font-size="14">jawOpen</text>
+        <rect x="250" y="82" width="120" height="6" rx="3" fill="#454d57"/><rect x="250" y="82" width="84" height="6" rx="3" fill="#e87d0d"/><circle cx="334" cy="85" r="8" fill="#e87d0d"/>
+        <text x="250" y="122" fill="#e9ecef" font-family="Consolas,monospace" font-size="14">mouthSmile</text>
+        <rect x="250" y="134" width="120" height="6" rx="3" fill="#454d57"/><rect x="250" y="134" width="30" height="6" rx="3" fill="#4aa3df"/><circle cx="280" cy="137" r="8" fill="#4aa3df"/>
+        <text x="250" y="190" fill="#e87d0d" font-family="Consolas,monospace" font-size="15">v = v₀ + Σ wᵢ Δᵢ</text>
+      </svg>
+    </span>
+    <span class="body">
+      <h2>Blendshapes explained</h2>
+      <p>How animators drive a face with a few numbers: each slider is a sculpted difference from the neutral mesh.</p>
+      <ul><li>The blend formula with ARKit-named shapes</li><li>Sparse deltas as a heat map</li><li>Linear limits and corrective shapes</li><li>Animating weight curves over time</li></ul>
+      <span class="go">Open the explainer →</span>
+    </span>
+  </a>
+  <a class="card" href="facs.html">
+    <span class="art">
+      <svg viewBox="0 0 400 250" role="img" aria-label="A smiling face with raised cheeks and the code 6D + 12D">
+        <defs><radialGradient id="sk2" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f0c4a6"/><stop offset="1" stop-color="#b97f60"/></radialGradient></defs>
+        <ellipse cx="250" cy="232" rx="70" ry="8" fill="#000" opacity=".25"/>
+        <path d="M195 105 Q195 40 250 38 Q305 40 305 105 L303 150 Q296 205 250 212 Q204 205 197 150 Z" fill="url(#sk2)"/>
+        <path d="M195 100 Q200 30 250 32 Q300 30 305 100 Q290 62 250 60 Q210 62 195 100Z" fill="#3a2a20"/>
+        <path d="M218 100 q12-6 24 0 M258 100 q12-6 24 0" stroke="#35231a" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M220 120 q10-8 20 0 M260 120 q10-8 20 0" stroke="#5b3b20" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="226" cy="140" rx="13" ry="7" fill="#e9967a" opacity=".55"/><ellipse cx="274" cy="140" rx="13" ry="7" fill="#e9967a" opacity=".55"/>
+        <path d="M250 123 L244 150 L256 150" stroke="#a8705a" stroke-width="3" fill="none" stroke-linejoin="round"/>
+        <path d="M222 168 Q250 194 278 168 Q250 178 222 168Z" fill="#c06459"/><path d="M228 171 Q250 184 272 171" stroke="#f1ede2" stroke-width="4" fill="none"/>
+        <g font-family="Space Grotesk,Inter,sans-serif" font-weight="700">
+          <rect x="22" y="40" width="104" height="34" rx="8" fill="#373e46"/><text x="36" y="63" fill="#e9ecef" font-size="15">AU6</text><text x="96" y="63" fill="#e87d0d" font-size="15">D</text>
+          <rect x="22" y="84" width="104" height="34" rx="8" fill="#373e46"/><text x="36" y="107" fill="#e9ecef" font-size="15">AU12</text><text x="96" y="107" fill="#e87d0d" font-size="15">D</text>
+          <text x="22" y="160" fill="#e9ecef" font-size="20">6D + 12D</text>
+          <text x="22" y="184" fill="#9aa3ad" font-size="13" font-weight="500">Duchenne smile</text>
+        </g>
+      </svg>
+    </span>
+    <span class="body">
+      <h2>FACS explorer</h2>
+      <p>The Facial Action Coding System: describe what moves on a face as Action Units with intensities A to E.</p>
+      <ul><li>Twenty Action Units, upper and lower face</li><li>Ekman's emotion prototypes as presets</li><li>Duchenne vs polite smile</li><li>Live FACS code and matching ARKit shapes</li></ul>
+      <span class="go">Open the explorer →</span>
+    </span>
+  </a>
+</main>
+
+<style>
+footer{max-width:1240px;margin:0 auto;color:var(--muted);font-size:14px;padding-top:0}
+</style>
+<footer class="band">Both tools load three.js from a CDN and need WebGL; a recent desktop browser works best.</footer>
+</body>
+</html>
